@@ -183,3 +183,27 @@ Para un cambio chico de un precio también podés editar directo en `main`, pero
 - Desayunos & Meriendas y Sin TACC se transcribieron de las imágenes que había en la web.
 - Al transcribir se corrigieron algunas erratas del original: "QUESOE" → "QUESO", "NOQUIS" → "ÑOQUIS" y tildes como "CAFÉ" o "TÉ".
 - **Cuando llegue una carta nueva del diseñador**, no hace falta rehacer todo: comparala con la web y cambiá solo lo que haya cambiado (precios, platos nuevos o eliminados).
+
+---
+
+## 12. La carta en inglés (`menu-en.html`)
+
+Hay una versión completa de la carta en inglés, con el mismo diseño, las mismas 23 hojas y las mismas pestañas, en **`https://www.greengarden.com.ar/menu-en.html`**. Desde `menu.html` se llega con el botón "View the menu in English" (debajo del título) y, al revés, desde la versión en inglés con "Ver la carta en español".
+
+**Cómo está armada**
+
+- `menu-en.html` es una copia de `menu.html` con los textos traducidos. Usa los **mismos** `carta.css`, `carta.js`, `menu.js` y `site.js`: los botones del visor ("Reading mode", "Next page"), el estado "Open now" y los datos para Google salen en inglés solos porque el archivo declara `<html lang="en">`.
+- Las hojas, los `id` y los nombres de clase (`hoja--entradas`, etc.) son **los mismos que en español**, así que los links a una hoja funcionan igual (`menu-en.html#almuerzo/entradas`).
+- Los ajustes de espaciado que solo aplican al inglés están en `carta.css`, en la sección "Carta en inglés" (empiezan con `html[lang="en"]`).
+- Imágenes propias del inglés: `img/carta/sello-masa-casera-en.webp` (el sello "Dough 100% Homemade") e `img/og-menu-en.jpg` (la imagen que se ve al compartir el link).
+- `menu-en.html` y `menu.html` se declaran entre sí con `hreflang` y el inglés figura en `sitemap.xml`, para que Google muestre a cada visitante la versión de su idioma.
+
+**Criterio de traducción**
+
+- Se tradujo **el plato, no la palabra**: los cortes y platos argentinos conservan su nombre cuando es parte de la identidad (VACÍO, ENTRAÑA, MORCILLA, PROVOLETA, MILANESA, EMPANADA, DULCE DE LECHE) y llevan una aclaración corta en inglés, por ejemplo `VACÍO (flank steak)` o `QUITA PENAS ("sorrow chaser")`.
+- Los nombres de marcas, vinos y tragos de autor no se traducen.
+- Los precios están en pesos argentinos: en inglés la nota de cada pestaña aclara "Prices in Argentine pesos (ARS)".
+
+**Cuando cambia algo en la carta**
+
+Hoy la carta en inglés es un archivo aparte, así que **un cambio de precio o de plato hay que hacerlo en los dos archivos** (`menu.html` y `menu-en.html`). Buscá el plato en inglés con Ctrl+F y cambiá el número igual que en el punto 2. Si se agrega un plato nuevo, copiá un `<li>` de la versión en inglés y agregá también la traducción de la descripción; después revisá la hoja en la vista previa, porque el texto en inglés puede ocupar más o menos renglones que el español (punto 4).
