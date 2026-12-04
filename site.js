@@ -2,13 +2,19 @@
 (function () {
   'use strict';
 
+  // Idioma de la página (menu-en.html es la carta en inglés)
+  var EN = document.documentElement.lang === 'en';
+  var TXT = EN
+    ? { cerrar: 'Close menu', abrir: 'Open menu', abierto: 'Open now', cerrado: 'Closed · opens ' }
+    : { cerrar: 'Cerrar menú', abrir: 'Abrir menú', abierto: 'Abierto ahora', cerrado: 'Cerrado · abre ' };
+
   // Menú mobile
   var toggle = document.getElementById('menuToggle');
   var nav = document.getElementById('navMobile');
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    toggle.setAttribute('aria-label', open ? TXT.cerrar : TXT.abrir);
   }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
@@ -92,7 +98,7 @@
     document.querySelectorAll('[data-status]').forEach(function (el) {
       el.classList.toggle('is-open', e.abierto);
       var t = el.querySelector('.status-text');
-      if (t) t.textContent = e.abierto ? 'Abierto ahora' : 'Cerrado · abre ' + e.hora;
+      if (t) t.textContent = e.abierto ? TXT.abierto : TXT.cerrado + e.hora;
     });
   }
   pintarEstado();

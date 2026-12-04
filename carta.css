@@ -139,6 +139,18 @@
 .hoja--lectura .hoja-logo--sintacc img:first-child{display:none}
 .hoja--lectura .hoja-logo--sintacc .icono{width:56px}
 
+/* ---------- Selector de idioma (menu.html ↔ menu-en.html) ---------- */
+.lang-switch{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;font-size:14px;letter-spacing:.04em;color:var(--gold);text-decoration:none;transition:background .2s,color .2s}
+.lang-switch::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.lang-switch:hover,.lang-switch:focus-visible{background:var(--gold);color:var(--green)}
+
+/* ---------- Carta en inglés (menu-en.html): el texto en inglés ocupa distinto alto, se reacomoda hoja por hoja ---------- */
+html[lang="en"] .hoja--bienvenidos .hoja-texto{font-size:22.6px}
+html[lang="en"] .hoja--bienvenidos .hoja-pie{font-size:22.6px;gap:36px}
+html[lang="en"] .hoja--playroom .hoja-texto--aireado{font-size:20px;line-height:1.75}
+html[lang="en"] .hoja--parrilla .hoja-texto{margin-bottom:83px!important}
+html[lang="en"] .hoja--sin-tacc-desayunos-y-pizzas .hoja-texto{margin-bottom:61px!important}
+
 /* ---------- Tarjetas (miniaturas) ---------- */
 .hoja-card{position:relative}
 .hoja-card .page-thumb{background:#fff}
