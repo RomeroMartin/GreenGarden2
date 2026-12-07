@@ -4,6 +4,15 @@
   'use strict';
 
   var HOJA_W = 794, HOJA_H = 1123;
+  // Textos de la interfaz según el idioma de la página (menu.html = es, menu-en.html = en).
+  var EN = document.documentElement.lang === 'en';
+  var L = EN ? {
+    carta: 'Menu', cerrar: 'Close', prev: 'Previous page', next: 'Next page', lectura: 'Reading mode', verHoja: 'View page',
+    imprimir: 'Print this menu (A4)', sinPrecios: 'Print without prices', pagina: 'menu-en.html', idioma: 'en'
+  } : {
+    carta: 'Carta', cerrar: 'Cerrar', prev: 'Hoja anterior', next: 'Hoja siguiente', lectura: 'Modo lectura', verHoja: 'Ver hoja',
+    imprimir: 'Imprimir esta carta (A4)', sinPrecios: 'Imprimir sin precios', pagina: 'menu.html', idioma: 'es-AR'
+  };
   var cards = Array.prototype.slice.call(document.querySelectorAll('.hoja-card'));
   if (!cards.length) return;
 
@@ -45,17 +54,17 @@
   modal.hidden = true;
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', 'Carta');
+  modal.setAttribute('aria-label', L.carta);
   modal.innerHTML =
     '<div class="carta-barra">' +
       '<button type="button" class="carta-btn carta-btn--lectura" data-accion="lectura"></button>' +
-      '<button type="button" class="carta-btn carta-btn--icono" data-accion="cerrar" aria-label="Cerrar">' + svg(ICON.cerrar) + '</button>' +
+      '<button type="button" class="carta-btn carta-btn--icono" data-accion="cerrar" aria-label="' + L.cerrar + '">' + svg(ICON.cerrar) + '</button>' +
     '</div>' +
     '<div class="carta-escenario"><div class="carta-marco"></div></div>' +
     '<div class="carta-barra carta-barra--pie">' +
-      '<button type="button" class="carta-btn carta-btn--icono" data-accion="prev" aria-label="Hoja anterior">' + svg(ICON.prev) + '</button>' +
+      '<button type="button" class="carta-btn carta-btn--icono" data-accion="prev" aria-label="' + L.prev + '">' + svg(ICON.prev) + '</button>' +
       '<span class="carta-cuenta" aria-live="polite"></span>' +
-      '<button type="button" class="carta-btn carta-btn--icono" data-accion="next" aria-label="Hoja siguiente">' + svg(ICON.next) + '</button>' +
+      '<button type="button" class="carta-btn carta-btn--icono" data-accion="next" aria-label="' + L.next + '">' + svg(ICON.next) + '</button>' +
     '</div>';
   document.body.appendChild(modal);
 
@@ -102,7 +111,7 @@
       marco.style.width = Math.round(HOJA_W * s) + 'px';
       marco.style.height = Math.round(HOJA_H * s) + 'px';
     }
-    btnLectura.innerHTML = lectura ? svg(ICON.hoja) + 'Ver hoja' : svg(ICON.libro) + 'Modo lectura';
+    btnLectura.innerHTML = lectura ? svg(ICON.hoja) + L.verHoja : svg(ICON.libro) + L.lectura;
     btnLectura.setAttribute('aria-pressed', lectura ? 'true' : 'false');
   }
 
@@ -120,7 +129,7 @@
     escenario.scrollTo(0, 0);
     var nombre = grupo[indice].getAttribute('data-nombre') || '';
     cuenta.textContent = nombre + ' · ' + (indice + 1) + ' / ' + grupo.length;
-    modal.setAttribute('aria-label', 'Carta: ' + nombre);
+    modal.setAttribute('aria-label', L.carta + ': ' + nombre);
     btnPrev.disabled = indice === 0;
     btnNext.disabled = indice === grupo.length - 1;
     pintar();
@@ -270,7 +279,7 @@
     return o.length === 1 ? o[0] : o;
   }
   function datosEstructurados() {
-    var base = location.origin && /^https?:/.test(location.origin) ? 'https://www.greengarden.com.ar/menu.html' : '';
+    var base = location.origin && /^https?:/.test(location.origin) ? 'https://www.greengarden.com.ar/' + L.pagina : '';
     var menus = Array.prototype.map.call(document.querySelectorAll('.menu-panel'), function (panel) {
       var titulo = panel.querySelector('.cat-banner h2');
       var sinTacc = panel.id === 'sintacc';
@@ -293,7 +302,7 @@
         });
         if (items.length) secciones.push({ '@type': 'MenuSection', name: hoja.getAttribute('aria-label') || '', hasMenuItem: items });
       });
-      var menu = { '@type': 'Menu', name: titulo ? titulo.textContent.trim() : panel.id, url: base + '#' + panel.id, inLanguage: 'es-AR', hasMenuSection: secciones };
+      var menu = { '@type': 'Menu', name: titulo ? titulo.textContent.trim() : panel.id, url: base + '#' + panel.id, inLanguage: L.idioma, hasMenuSection: secciones };
       if (sinTacc) menu.suitableForDiet = 'https://schema.org/GlutenFreeDiet';
       return menu;
     }).filter(function (m) { return m.hasMenuSection.length; });
@@ -315,8 +324,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.menu-panel .cat-meta'), function (meta) {
       var acciones = document.createElement('div');
       acciones.className = 'carta-acciones';
-      acciones.innerHTML = '<button type="button" data-imprimir="con-precios">Imprimir esta carta (A4)</button>' +
-        '<button type="button" data-imprimir="sin-precios">Imprimir sin precios</button>';
+      acciones.innerHTML = '<button type="button" data-imprimir="con-precios">' + L.imprimir + '</button>' +
+        '<button type="button" data-imprimir="sin-precios">' + L.sinPrecios + '</button>';
       meta.appendChild(acciones);
     });
   }
