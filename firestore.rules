@@ -151,7 +151,7 @@ service cloud.firestore {
           && d.resumen is string && d.resumen.size() <= 800
           && d.referencias is string && d.referencias.size() <= 400
           && d.foto is string && d.foto.size() <= 90000
-          && (d.foto == '' || d.foto.matches('^data:image/jpeg;base64,.*$'))
+          && d.foto.matches('^data:image/jpeg;base64,.*$')
           && d.consentimiento == true
           && d.estado == 'nuevo'
           && d.creadoEn == request.time;

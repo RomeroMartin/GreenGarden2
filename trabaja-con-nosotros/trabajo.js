@@ -285,6 +285,7 @@ function validar(n) {
     if (!/^\d{10}$/.test(d.telefono)) e.push({ el: f('telefono'), msg: 'Escribí tu WhatsApp con código de área, sin 0 ni 15 (10 dígitos). Ej: 221 555 1234.' });
     if (!EMAIL_RE.test(d.email)) e.push({ el: f('email'), msg: 'Escribí un email válido. Ej: nombre@gmail.com' });
     if (d.zona.length < 2) e.push({ el: f('zona'), msg: 'Indicá tu barrio o localidad.' });
+    if (!d.foto) e.push({ el: $('f-foto'), msg: 'Subí una foto tuya: es obligatoria para completar tu perfil.' });
   }
   if (n === 2) {
     if (d.puestos.length < 1) e.push({ el: form.querySelector('input[name="puesto"]'), msg: 'Elegí al menos un puesto.' });
@@ -443,7 +444,7 @@ function armarResumen() {
   ));
   sec('Tus datos', 1, [
     ['Nombre', d.nombre], ['WhatsApp', d.telefono], ['Email', d.email], ['Zona', d.zona],
-    ['Foto', d.foto ? h('img', { src: d.foto, alt: 'Tu foto', class: 'resumen-foto' }) : 'Sin foto']
+    ['Foto', h('img', { src: d.foto, alt: 'Tu foto', class: 'resumen-foto' })]
   ]);
   sec('Puestos', 2, [['Puestos elegidos', d.puestos.map(id => puestoPorId[id].nombre).join(', ')]]);
   const resp = [];
