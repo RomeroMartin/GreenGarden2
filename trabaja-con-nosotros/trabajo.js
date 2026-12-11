@@ -606,127 +606,15 @@ function restaurarFoto() {
   try { const g = localStorage.getItem(FOTO_KEY); if (fotoValida(g)) { foto = g; pintarFoto(); } } catch (_) { /* nada */ }
 }
 
-// ── Exportar perfil a PDF ───────────────────────────────────
-// Se genera 100% en el navegador con jsPDF (se descarga recién al primer clic). No se envía nada a ningún servidor.
-const JSPDF_URL = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
-let jspdfPromesa = null;
-function cargarJsPDF() {
-  if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
-  if (!jspdfPromesa) {
-    jspdfPromesa = new Promise((ok, mal) => {
-      const s = document.createElement('script');
-      s.src = JSPDF_URL;
-      s.onload = () => (window.jspdf ? ok(window.jspdf.jsPDF) : mal(new Error('jsPDF no disponible')));
-      s.onerror = () => { jspdfPromesa = null; mal(new Error('No se pudo cargar jsPDF')); };
-      document.head.append(s);
-    });
-  }
-  return jspdfPromesa;
-}
-
-function filasPerfil(d) {
-  const secciones = [];
-  secciones.push(['Datos de contacto', [['WhatsApp', d.telefono], ['Email', d.email], ['Zona', d.zona]]]);
-  secciones.push(['Puestos de interés', [['Puestos', d.puestos.map(id => puestoPorId[id].nombre).join(', ')]]]);
-  const resp = [];
-  PREGUNTAS.filter(q => d.extras[q.id]).forEach(q => {
-    resp.push([q.label, d.extras[q.id]]);
-    if (q.desarrollo && d.extras[q.desarrollo.id]) resp.push([q.desarrollo.label, d.extras[q.desarrollo.id]]);
-  });
-  if (resp.length) secciones.push(['Sobre el puesto', resp]);
-  secciones.push(['Disponibilidad', [
-    ['Días y horarios', etiquetaDias(d.disponibilidad.dias)],
-    ['Feriados', d.disponibilidad.feriados ? 'Sí' : 'No'],
-    ['Jornada', d.disponibilidad.jornada],
-    ['Puede empezar', d.disponibilidad.empieza]
-  ]]);
-  const exp = [['Años de experiencia', d.experienciaAnios]];
-  d.trabajos.forEach((t, i) => exp.push(['Trabajo ' + (i + 1), [t.lugar, t.puesto, t.tiempo].filter(Boolean).join(' · ')]));
-  if (d.resumen) exp.push(['Sobre mí', d.resumen]);
-  if (d.referencias) exp.push(['Referencias', d.referencias]);
-  secciones.push(['Experiencia', exp]);
-  return secciones;
-}
-
-async function exportarPDF(d, boton) {
-  const original = boton.textContent;
-  boton.disabled = true;
-  boton.textContent = 'Generando PDF…';
-  try {
-    const JsPDF = await cargarJsPDF();
-    const doc = new JsPDF({ unit: 'mm', format: 'a4' });
-    const W = 210, H = 297, M = 18, ANCHO = W - M * 2, COL = 48;
-    let y = 0;
-
-    const cabecera = () => {
-      doc.setFillColor(0, 47, 42);               // verde de marca
-      doc.rect(0, 0, W, 34, 'F');
-      doc.setTextColor(255, 255, 255);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-      doc.text('GREEN GARDEN · POSTULACIÓN', M, 13);
-      doc.setFontSize(20);
-      doc.text(d.nombre, M, 25, { maxWidth: d.foto ? ANCHO - 34 : ANCHO });
-      if (d.foto) { try { doc.addImage(d.foto, 'JPEG', W - M - 26, 4, 26, 26); } catch (_) { /* sin foto */ } }
-      y = 46;
-    };
-    const salto = (alto) => { if (y + alto > H - 18) { doc.addPage(); y = M; } };
-
-    cabecera();
-    filasPerfil(d).forEach(([titulo, filas]) => {
-      salto(18);
-      doc.setTextColor(0, 47, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
-      doc.text(titulo, M, y);
-      doc.setDrawColor(176, 141, 60); doc.setLineWidth(0.5);
-      doc.line(M, y + 2, W - M, y + 2);
-      y += 9;
-      filas.forEach(([k, v]) => {
-        doc.setFontSize(10.5);
-        doc.setFont('helvetica', 'bold');
-        const kl = doc.splitTextToSize(String(k), COL - 4);
-        doc.setFont('helvetica', 'normal');
-        const vl = doc.splitTextToSize(String(v || '—'), ANCHO - COL);
-        const alto = Math.max(kl.length, vl.length) * 5 + 3;
-        salto(alto);
-        doc.setTextColor(90, 90, 90); doc.setFont('helvetica', 'bold'); doc.text(kl, M, y);
-        doc.setTextColor(20, 20, 20); doc.setFont('helvetica', 'normal'); doc.text(vl, M + COL, y);
-        y += alto;
-      });
-      y += 5;
-    });
-
-    const total = doc.getNumberOfPages();
-    for (let i = 1; i <= total; i++) {
-      doc.setPage(i);
-      doc.setFontSize(8.5); doc.setTextColor(120, 120, 120); doc.setFont('helvetica', 'normal');
-      doc.text('Perfil generado en greengarden.com.ar/trabaja-con-nosotros · ' + new Date().toLocaleDateString('es-AR'), M, H - 9);
-      doc.text(i + ' / ' + total, W - M, H - 9, { align: 'right' });
-    }
-    const slug = d.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'postulacion';
-    doc.save('perfil-green-garden-' + slug + '.pdf');
-  } catch (err) {
-    console.error('PDF', err);
-    mostrarErrores([{ el: null, msg: 'No pudimos generar el PDF. Revisá tu conexión y probá de nuevo.' }]);
-  } finally {
-    boton.disabled = false;
-    boton.textContent = original;
-  }
-}
-
-$('btnPdf').addEventListener('click', (ev) => exportarPDF(leer(), ev.currentTarget));
-$('btnPdfOk').addEventListener('click', (ev) => { if (perfilEnviado) exportarPDF(perfilEnviado, ev.currentTarget); });
-
 // ── Envío ───────────────────────────────────────────────────
 let db = null;
-let perfilEnviado = null;   // copia de lo enviado, para descargar el PDF desde la pantalla de gracias
 function conectar() {
   if (!configurado) { $('jobMantenimiento').hidden = false; form.hidden = true; return; }
   db = getFirestore(initializeApp(firebaseConfig));
 }
 
-function exito(nombre, datos) {
+function exito(nombre) {
   enviado = true;
-  perfilEnviado = datos || null;
-  $('btnPdfOk').hidden = !perfilEnviado;
   try { localStorage.removeItem(BORRADOR); localStorage.removeItem(FOTO_KEY); localStorage.setItem(ENVIADA, String(Date.now())); } catch (_) {}
   $('okNombre').textContent = nombre.split(' ')[0];
   form.hidden = true;
@@ -746,13 +634,13 @@ form.addEventListener('submit', async (ev) => {
   const d = leer();
 
   // Anti-bots: campo trampa lleno o formulario completado demasiado rápido → se simula el éxito sin guardar nada.
-  if (form.elements.sitio_web.value || Date.now() - abierta < ESPERA_MIN_MS) { exito(d.nombre, d); return; }
+  if (form.elements.sitio_web.value || Date.now() - abierta < ESPERA_MIN_MS) { exito(d.nombre); return; }
 
   btnSend.disabled = true;
   btnSend.textContent = 'Enviando…';
   try {
     await addDoc(collection(db, 'postulaciones'), Object.assign(d, { estado: 'nuevo', creadoEn: serverTimestamp() }));
-    exito(d.nombre, d);
+    exito(d.nombre);
   } catch (err) {
     console.error('Error al enviar la postulación', err);
     mostrarErrores([{ el: null, msg: 'No pudimos enviar tu postulación. Revisá tu conexión y probá de nuevo. Si sigue fallando, escribinos a greengardenlaplata@gmail.com.' }]);

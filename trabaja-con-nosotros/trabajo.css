@@ -149,7 +149,3 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .job-ok p{max-width:30em;color:var(--muted);font-size:17px}
 
 @media (prefers-reduced-motion:reduce){.job-progress-bar{transition:none}}
-
-.btn-pdf{margin:6px 0 18px}
-.job-ok #btnPdfOk{margin:0 8px 10px 0}
-.job-ok #btnPdfOk[hidden]{display:none}
