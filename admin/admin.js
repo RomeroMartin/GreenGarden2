@@ -652,6 +652,91 @@ $('btnImprimirLista').addEventListener('click', () => {
   imprimir('listado');
 });
 
+// ── Descargar ficha en PDF ──────────────────────────────────
+// Se genera en el navegador con jsPDF (se descarga la librería recién al primer uso).
+let jspdfPromesa = null;
+function cargarJsPDF() {
+  if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+  if (!jspdfPromesa) {
+    jspdfPromesa = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+      s.onload = () => (window.jspdf ? ok(window.jspdf.jsPDF) : mal(new Error('jsPDF no disponible')));
+      s.onerror = () => { jspdfPromesa = null; mal(new Error('No se pudo cargar jsPDF')); };
+      document.head.append(s);
+    });
+  }
+  return jspdfPromesa;
+}
+
+async function descargarPDF(p, notas) {
+  const JsPDF = await cargarJsPDF();
+  const doc = new JsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, H = 297, M = 18, ANCHO = W - M * 2, COL = 48;
+  const est = p.estado || 'nuevo';
+  let y = 0;
+  doc.setFillColor(0, 47, 42); doc.rect(0, 0, W, 38, 'F');
+  doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+  doc.text('GREEN GARDEN · POSTULACIÓN', M, 12);
+  doc.setFontSize(20); doc.text(p.nombre, M, 23, { maxWidth: conFoto(p) ? ANCHO - 34 : ANCHO });
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+  doc.text('Recibida el ' + fmtFecha(p.fecha) + ' · Estado: ' + (estadoNombre[est] || est), M, 32);
+  if (conFoto(p)) { try { doc.addImage(p.foto, 'JPEG', W - M - 28, 5, 28, 28); } catch (_) { /* sin foto */ } }
+  y = 50;
+  const salto = (alto) => { if (y + alto > H - 18) { doc.addPage(); y = M; } };
+  const secciones = [
+    ['Contacto', [['WhatsApp', p.telefono], ['Email', p.email], ['Zona', p.zona]]],
+    ['Puestos que le interesan', [['Puestos', nombresPuestos(p).join(' · ')]]]
+  ];
+  const resp = respuestasDe(p);
+  if (resp.length) secciones.push(['Sobre el puesto', resp]);
+  const disp = p.disponibilidad;
+  secciones.push(['Disponibilidad', [
+    ...diasDe(disp).map(x => [x.dia.nombre, x.texto]),
+    ['Jornada', disp.jornada], ['Empieza', disp.empieza], ['Feriados', disp.feriados ? 'Puede trabajar feriados' : 'No marcó feriados']
+  ]]);
+  const exp = [['Años de experiencia', p.experienciaAnios]];
+  p.trabajos.forEach((t, i) => exp.push(['Trabajo ' + (i + 1), [t.lugar, t.puesto, t.tiempo].filter(Boolean).join(' · ')]));
+  if (p.resumen) exp.push(['Sobre él/ella', p.resumen]);
+  if (p.referencias) exp.push(['Referencias', p.referencias]);
+  secciones.push(['Experiencia', exp]);
+  if (notas && notas.length) secciones.push(['Notas internas', notas.map(n => [fmtFecha(n.en) + ' · ' + n.por, n.texto])]);
+
+  secciones.forEach(([titulo, filas]) => {
+    salto(18);
+    doc.setTextColor(0, 47, 42); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(titulo, M, y);
+    doc.setDrawColor(176, 141, 60); doc.setLineWidth(0.5); doc.line(M, y + 2, W - M, y + 2);
+    y += 9;
+    filas.forEach(([k, v]) => {
+      doc.setFontSize(10.5);
+      doc.setFont('helvetica', 'bold'); const kl = doc.splitTextToSize(String(k), COL - 4);
+      doc.setFont('helvetica', 'normal'); const vl = doc.splitTextToSize(String(v || '—'), ANCHO - COL);
+      const alto = Math.max(kl.length, vl.length) * 5 + 3;
+      salto(alto);
+      doc.setTextColor(90, 90, 90); doc.setFont('helvetica', 'bold'); doc.text(kl, M, y);
+      doc.setTextColor(20, 20, 20); doc.setFont('helvetica', 'normal'); doc.text(vl, M + COL, y);
+      y += alto;
+    });
+    y += 5;
+  });
+  const total = doc.getNumberOfPages();
+  for (let i = 1; i <= total; i++) {
+    doc.setPage(i); doc.setFontSize(8.5); doc.setTextColor(120, 120, 120); doc.setFont('helvetica', 'normal');
+    doc.text('Uso interno · Green Garden · ' + fmtFecha(new Date()), M, H - 9);
+    doc.text(i + ' / ' + total, W - M, H - 9, { align: 'right' });
+  }
+  const slug = p.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'postulacion';
+  doc.save('postulacion-' + slug + '.pdf');
+}
+
+$('detPdf').addEventListener('click', async (ev) => {
+  const b = ev.currentTarget, t = b.textContent;
+  b.disabled = true; b.textContent = 'Generando…';
+  try { await descargarPDF(actual, notasActual); }
+  catch (err) { console.error(err); mostrar($('detError'), 'No pudimos generar el PDF. Revisá tu conexión y probá de nuevo.'); }
+  finally { b.disabled = false; b.textContent = t; }
+});
+
 // ── Excel ───────────────────────────────────────────────────
 function cargarSheetJS() {
   if (window.XLSX) return Promise.resolve();
