@@ -14,7 +14,7 @@ BIENVENIDOS A NUESTRA CASA
 EN  WELCOME TO OUR HOME
 
 DESAYUNO: 08 a 12 hs MERIENDA: 16 a 20 hs
-EN  BREAKFAST: 8 am to 12 pm AFTERNOON TEA: 4 to 8 pm
+EN  BREAKFAST: 8 am to 12 pm AFTERNOON SNACK: 4 to 8 pm
 
 ALMUERZO: 12 a 16 hs CENA: 20 a 01 hs
 EN  LUNCH: 12 to 4 pm DINNER: 8 pm to 1 am
@@ -29,7 +29,7 @@ Diseñamos una experiencia gastronómica basada en brindar lo mejor y atender ca
 EN  We designed a dining experience built on offering the very best and caring for every need of our guests.
 
 En nuestro amplio menú, que abarca todos los horarios del día, podrás desayunar, almorzar, merendar y cenar, siempre con la mejor materia prima del mercado.
-EN  Our extensive menu covers every hour of the day: you can have breakfast, lunch, afternoon tea and dinner, always made with the best ingredients on the market.
+EN  Our extensive menu covers every hour of the day: you can have breakfast, lunch, an afternoon snack and dinner, always made with the best ingredients on the market.
 
 Trabajamos con primeras marcas y proveedores de excelencia, que ayudan a nuestro equipo de profesionales gastronómicos a crear y mantener vivas las recetas de nuestra casa, llevándolas al nivel de excelencia total.
 EN  We work with top brands and outstanding suppliers who help our team of culinary professionals create and keep alive the recipes of our house, taking them to the highest level of excellence.
@@ -49,7 +49,7 @@ Este sistema garantiza una experiencia culinaria única para todos aquellos que 
 EN  This system guarantees a one-of-a-kind dining experience for everyone who chooses us.
 
 * SERVICIO DE MESA (Almuerzo y cena) ........ $3.600
-EN  * TABLE SERVICE (Lunch and dinner) ........ $3.600
+EN  * COVER CHARGE (Lunch and dinner) ........ $3.600
 
 PLAYROOM
 EN  PLAYROOM
@@ -383,7 +383,7 @@ EN  Squid stock, prawns and seafood.
 
 
 ##############################################################################
-ALMUERZOS & CENAS · HOJA 06 · CHICOS, SÁNDWICHS Y HAMBURGUESAS  /  KIDS, SANDWICHES AND BURGERS
+ALMUERZOS & CENAS · HOJA 06 · CHICOS, SÁNDWICHES Y HAMBURGUESAS  /  KIDS, SANDWICHES AND BURGERS
 ##############################################################################
 
 PARA LOS MÁS CHICOS
@@ -404,7 +404,7 @@ EN  Chicken fingers with mashed potatoes or fries
 Milanesitas de peceto con puré de papas o papas fritas
 EN  Mini beef milanesas (eye of round) with mashed potatoes or fries
 
-SANDWICHS Y HAMBURGUESAS
+SÁNDWICHES Y HAMBURGUESAS
 EN  SANDWICHES AND BURGERS
 
 SÁNDWICH DE LOMO ........ $23.000
@@ -452,7 +452,7 @@ VACÍO ........ $38.000
 EN  VACÍO (flank steak) ........ $38.000
 
 BIFE DE CHORIZO ........ $42.000
-EN  BIFE DE CHORIZO (sirloin strip) ........ $42.000
+EN  BIFE DE CHORIZO (striploin) ........ $42.000
 
 ASADO BANDERITA ........ $37.000
 EN  ASADO BANDERITA (short ribs) ........ $37.000
@@ -523,7 +523,7 @@ PAPAS FRITAS CON HUEVO A LA PLANCHA ........ $8.500
 EN  FRENCH FRIES WITH FRIED EGG ........ $8.500
 
 PAPA PLOMO AL QUESO AZUL ........ $9.000
-EN  BLUE CHEESE PAPA PLOMO (GRAY POTATO) ........ $9.000
+EN  BLUE CHEESE PAPA PLOMO ........ $9.000
 
 TORTILLA DE PAPA ........ $14.000
 EN  SPANISH POTATO TORTILLA ........ $14.000
@@ -849,7 +849,7 @@ Flambeado al ron, con helado de crema americana.
 EN  Flambéed in rum, with custard ice cream.
 
 QUITA PENAS ........ $11.000
-EN  QUITA PENAS ("sorrow chaser") ........ $11.000
+EN  QUITA PENAS ("pick-me-up") ........ $11.000
 
 Brownie con helado de crema americana, Baileys, crema, nueces y almendras, con coulis de chocolate.
 EN  Brownie with custard ice cream, Baileys, cream, walnuts and almonds, with chocolate coulis.
@@ -1224,10 +1224,10 @@ DESAYUNOS & MERIENDAS · HOJA 01 · CAFETERÍA  /  COFFEE SHOP
 ##############################################################################
 
 DESAYUNOS Y MERIENDAS
-EN  BREAKFAST AND AFTERNOON TEA
+EN  BREAKFAST AND AFTERNOON SNACK
 
 DESAYUNO: 08 a 12 hs MERIENDA: 16 a 20 hs
-EN  BREAKFAST: 8 am to 12 pm AFTERNOON TEA: 4 to 8 pm
+EN  BREAKFAST: 8 am to 12 pm AFTERNOON SNACK: 4 to 8 pm
 
 CAFETERÍA CLÁSICA
 EN  COFFEE SHOP CLASSICS
@@ -1247,10 +1247,10 @@ EN  COFFEE WITH MILK ........ $5.500
 TAZÓN DE CAFÉ CON LECHE ........ $7.500
 EN  LARGE COFFEE WITH MILK ........ $7.500
 
-CAPUCCINO Café con leche, espuma de leche, canela y cacao ........ $6.500
+CAPPUCCINO Café con leche, espuma de leche, canela y cacao ........ $6.500
 EN  CAPPUCCINO Coffee with milk, milk foam, cinnamon and cocoa ........ $6.500
 
-MOCACCINO Capuccino con crema y chocolate blanco o negro ........ $7.500
+MOCACCINO Cappuccino con crema y chocolate blanco o negro ........ $7.500
 EN  MOCHACCINO Cappuccino with whipped cream and white or dark chocolate ........ $7.500
 
 TÉ INTI ZEN ........ $6.000
@@ -1389,7 +1389,7 @@ EN  AVOCADO TOAST ........ $15.000
 Tostada crocante con huevo revuelto y palta.
 EN  Crispy toast with scrambled eggs and avocado.
 
-YOGURTH CON FRUTAS DE ESTACIÓN ........ $10.000
+YOGUR CON FRUTAS DE ESTACIÓN ........ $10.000
 EN  YOGURT WITH SEASONAL FRUIT ........ $10.000
 
 TOSTADOS
@@ -1399,16 +1399,16 @@ CLÁSICO DE MIGA JAMÓN Y QUESO ........ $13.000
 EN  CLASSIC HAM AND CHEESE ON SOFT MIGA BREAD ........ $13.000
 
 JAMÓN COCIDO Y QUESO en ciabatta con semillas ........ $11.000
-EN  HAM AND CHEESE On seeded ciabatta ........ $11.000
+EN  HAM AND CHEESE on seeded ciabatta ........ $11.000
 
 JAMÓN COCIDO, QUESO Y TOMATE en ciabatta con semillas ........ $12.000
-EN  HAM, CHEESE AND TOMATO On seeded ciabatta ........ $12.000
+EN  HAM, CHEESE AND TOMATO on seeded ciabatta ........ $12.000
 
 JAMÓN CRUDO Y QUESO en ciabatta con semillas ........ $13.500
-EN  CURED HAM AND CHEESE On seeded ciabatta ........ $13.500
+EN  CURED HAM AND CHEESE on seeded ciabatta ........ $13.500
 
 JAMÓN CRUDO, QUESO Y TOMATE en ciabatta con semillas ........ $14.000
-EN  CURED HAM, CHEESE AND TOMATO On seeded ciabatta ........ $14.000
+EN  CURED HAM, CHEESE AND TOMATO on seeded ciabatta ........ $14.000
 
 
 ##############################################################################
@@ -1419,7 +1419,7 @@ PASTELERÍA ARTESANAL
 EN  ARTISAN PASTRIES
 
 TORTA MATILDA ........ $11.000
-EN  MATILDA CAKE ........ $11.000
+EN  TORTA MATILDA ........ $11.000
 
 Bizcochuelo húmedo de chocolate y ganache.
 EN  Moist chocolate sponge cake and ganache.
@@ -1482,7 +1482,7 @@ TARTA DE RICOTTA ........ $8.000
 EN  RICOTTA TART ........ $8.000
 
 MERIENDA INFANTIL ........ $9.000
-EN  KIDS AFTERNOON TEA ........ $9.000
+EN  KIDS AFTERNOON SNACK ........ $9.000
 
 Seleccione una opción para comer y algo tomar
 EN  Choose one item to eat and something to drink
@@ -1501,20 +1501,20 @@ EN  * VANILLA AND CHOCOLATE LOAF CAKE
 
 
 ##############################################################################
-MENÚ SIN TACC · HOJA 01 · DESAYUNAR, MERENDAR Y PIZZAS  /  BREAKFAST, AFTERNOON TEA AND PIZZAS
+MENÚ SIN TACC · HOJA 01 · DESAYUNAR, MERENDAR Y PIZZAS  /  BREAKFAST, AFTERNOON SNACK AND PIZZAS
 ##############################################################################
 
 OPCIONES SIN TACC Y
-EN  SIN TACC AND
+EN  GLUTEN-FREE
 
 LIBRES DE GLUTEN
-EN  GLUTEN FREE OPTIONS
+EN  (SIN T.A.C.C.) OPTIONS
 
 Tenemos una selección de primera marca en alimentos sin T.A.C.C., además les contamos que opcionalmente pueden elegir carnes de parrilla, ensaladas, guarniciones y platos principales como los risottos, las bondiolas e incluso postres; al utilizar primeras marcas en nuestra materia prima y la aplicación del sistema de envasado al vacío en porcionado y cocción garantizamos el control de la contaminación cruzada. Para más seguridad consulte sugerencias al encargado de turno, estamos a disposición para brindarte el mejor servicio.
-EN  We have a selection of top-brand foods that are Sin T.A.C.C. (free of wheat, oats, barley and rye). You can also choose, as an option, grilled meats, salads, sides and main dishes such as the risottos, the pork shoulder and even desserts. By using top brands for our ingredients and vacuum-sealing for portioning and cooking, we guarantee control of cross-contamination. For extra safety, ask the manager on duty for recommendations; we are at your service to give you the best experience.
+EN  We have a selection of top-brand foods that are Sin T.A.C.C. (free of wheat, oats, barley and rye). You can also choose, as an option, grilled meats, salads, sides and main dishes such as the risottos, the pork shoulder and even desserts. By using top brands for our ingredients and vacuum-sealing for portioning and cooking, we take precautions to control cross-contamination. For extra safety, ask the manager on duty for recommendations; we are at your service to give you the best experience.
 
 DESAYUNAR O MERENDAR
-EN  BREAKFAST OR AFTERNOON TEA
+EN  BREAKFAST OR AFTERNOON SNACK
 
 BROWNIE ........ $10.000
 EN  BROWNIE ........ $10.000
@@ -1588,7 +1588,7 @@ MOUSSE DE CHOCOLATE SEMI AMARGO ........ $9.000
 EN  SEMI-SWEET CHOCOLATE MOUSSE ........ $9.000
 
 * SERVICIO DE MESA (Almuerzo y cena) ........ $3.600
-EN  * TABLE SERVICE (Lunch and dinner) ........ $3.600
+EN  * COVER CHARGE (Lunch and dinner) ........ $3.600
 
 [logo] [imagen: Sin T.A.C.C.] [imagen: Apto vegano]
 EN  [logo] [imagen: Sin T.A.C.C. (gluten free)] [imagen: Vegan-friendly]
