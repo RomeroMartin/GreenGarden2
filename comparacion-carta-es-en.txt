@@ -49,7 +49,7 @@ Este sistema garantiza una experiencia culinaria única para todos aquellos que 
 EN  This system guarantees a one-of-a-kind dining experience for everyone who chooses us.
 
 * SERVICIO DE MESA (Almuerzo y cena) ........ $3.600
-EN  * COVER CHARGE (Lunch and dinner) ........ $3.600
+EN  * COVER CHARGE (per person over 10 years old, lunch and dinner) ........ $3.600
 
 PLAYROOM
 EN  PLAYROOM
@@ -455,7 +455,7 @@ BIFE DE CHORIZO ........ $42.000
 EN  BIFE DE CHORIZO (striploin) ........ $42.000
 
 ASADO BANDERITA ........ $37.000
-EN  ASADO BANDERITA (short ribs) ........ $37.000
+EN  ASADO BANDERITA (cross-cut short ribs) ........ $37.000
 
 ENTRAÑA ........ $34.000
 EN  ENTRAÑA (skirt steak) ........ $34.000
@@ -523,7 +523,7 @@ PAPAS FRITAS CON HUEVO A LA PLANCHA ........ $8.500
 EN  FRENCH FRIES WITH FRIED EGG ........ $8.500
 
 PAPA PLOMO AL QUESO AZUL ........ $9.000
-EN  BLUE CHEESE PAPA PLOMO ........ $9.000
+EN  BLUE CHEESE PAPA PLOMO stuffed, served broken ........ $9.000
 
 TORTILLA DE PAPA ........ $14.000
 EN  SPANISH POTATO TORTILLA ........ $14.000
@@ -1588,7 +1588,7 @@ MOUSSE DE CHOCOLATE SEMI AMARGO ........ $9.000
 EN  SEMI-SWEET CHOCOLATE MOUSSE ........ $9.000
 
 * SERVICIO DE MESA (Almuerzo y cena) ........ $3.600
-EN  * COVER CHARGE (Lunch and dinner) ........ $3.600
+EN  * COVER CHARGE (per person over 10 years old, lunch and dinner) ........ $3.600
 
 [logo] [imagen: Sin T.A.C.C.] [imagen: Apto vegano]
 EN  [logo] [imagen: Sin T.A.C.C. (gluten free)] [imagen: Vegan-friendly]
